@@ -1,7 +1,7 @@
 {
   "name": "Altar & Palabra - Iglesia Shalom",
   "short_name": "Altar y Palabra",
-  "description": "Aplicación de estudio bíblico RVR1960, bosquejos, teología y meditaciones de Iglesia Shalom bajo la cobertura de los Pastores Wilber Fernandez y Madeyannis Moreira.",
+  "description": "Aplicación de estudio bíblico",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,19 +9,20 @@
   "background_color": "#0f1115",
   "theme_color": "#991b1b",
   "lang": "es-ES",
-    "icons": [
+  "icons": [
     {
-      "src": "./icon.png",
+      "src": "./icon.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./icon.png",
+      "src": "./icon.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
 }
+
 
