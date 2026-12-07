@@ -340,6 +340,132 @@
       box-shadow: var(--shadow);
     }
 
+    .futuristic-panel {
+      position: relative;
+      background: linear-gradient(155deg, rgba(153, 27, 27, 0.08), rgba(217, 119, 6, 0.12) 55%, rgba(15, 23, 42, 0.05));
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .futuristic-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #38bdf8, #f59e0b);
+      opacity: 0.9;
+    }
+
+    .leader-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    body.dark .live-chip {
+      color: #34d399;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .leader-trigger-btn {
+      background: linear-gradient(135deg, #111827, #7f1d1d);
+      color: #fef3c7;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    body.dark .leader-trigger-btn {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(127, 29, 29, 0.45));
+      color: #fde68a;
+    }
+
+    .meditation-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .meditation-author {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .delete-btn {
+      background: rgba(220, 38, 38, 0.12);
+      color: #dc2626;
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    body.dark .delete-btn {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    .status-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .status-note.error {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #dc2626;
+    }
+
+    body.dark .status-note.error {
+      color: #fca5a5;
+    }
+
+    .status-note.ok {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #059669;
+    }
+
+    body.dark .status-note.ok {
+      color: #6ee7b7;
+    }
+
     .badge {
       display: inline-block;
       background: var(--primary-light);
@@ -388,6 +514,14 @@
     }
 
     body.dark .btn { color: #111318; }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    body.dark .btn-secondary { color: var(--text); }
 
     .outline-header {
       display: flex;
@@ -555,8 +689,16 @@
     <!-- 4. SECCIÓN MEDITACIONES -->
     <section id="sec-meditaciones" class="section">
       <div class="card">
-        <span class="badge">Liderazgo Pastoral • Iglesia Shalom</span>
-        <h3 style="margin: 4px 0 8px;">Nuestros Pastores</h3>
+        <div class="leader-topbar">
+          <span class="badge" style="margin-bottom: 0;">Liderazgo Pastoral • Iglesia Shalom</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="live-chip"><span class="live-dot"></span>En vivo</span>
+            <button type="button" id="toggleLeaderPanelBtn" class="leader-trigger-btn" onclick="toggleLeaderPanel()">
+              ⚡ Portal Líderes
+            </button>
+          </div>
+        </div>
+        <h3 style="margin: 8px 0 8px;">Nuestros Pastores</h3>
         <p style="margin: 0 0 6px; line-height: 1.5;">
           <strong>Pastor:</strong> Wilber Fernandez
         </p>
@@ -567,6 +709,44 @@
           "Y os daré pastores según mi corazón, que os apacienten con ciencia y con inteligencia." — Jeremías 3:15
         </div>
       </div>
+
+      <!-- PANEL FUTURISTA DE LÍDERES (LOGIN + PUBLICAR) -->
+      <div id="leaderPortalCard" class="card futuristic-panel" style="display: none;">
+        <div id="leaderLoginBox">
+          <span class="badge">Acceso Autorizado • Hermanos</span>
+          <h3 style="margin: 4px 0 6px;">Iniciar Sesión de Líder</h3>
+          <p style="margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted);">
+            Ingresa con tu correo y contraseña habilitados para publicar o borrar meditaciones.
+          </p>
+          <input id="leaderEmailInput" type="email" placeholder="Correo del hermano autorizado" style="margin-bottom: 8px;" />
+          <input id="leaderPasswordInput" type="password" placeholder="Contraseña" style="margin-bottom: 8px;" />
+          <button type="button" id="leaderLoginBtn" class="btn" onclick="loginLeader()">Entrar al Altar de Publicación</button>
+          <div id="leaderAuthStatus" class="status-note" style="display: none;"></div>
+        </div>
+
+        <div id="leaderPublishBox" style="display: none;">
+          <div class="leader-topbar">
+            <div>
+              <span class="badge" style="margin-bottom: 4px;">Consola de Meditaciones • Tiempo Real</span>
+              <h3 style="margin: 0;">Publicar Nueva Meditación</h3>
+            </div>
+            <button type="button" class="delete-btn" onclick="logoutLeader()">Cerrar sesión</button>
+          </div>
+          <div id="leaderSessionInfo" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;"></div>
+
+          <input id="medVerseInput" type="text" placeholder="Cita bíblica (ej. Salmos 34:18 o Juan 14:27)" style="margin-bottom: 8px;" />
+          <input id="medTitleInput" type="text" placeholder="Título de la meditación" style="margin-bottom: 8px;" />
+          <input id="medAuthorInput" type="text" placeholder="Nombre del hermano o líder que comparte (opcional)" style="margin-bottom: 8px;" />
+          <textarea id="medBodyInput" placeholder="Escribe aquí la meditación o palabra que el Señor dio..." style="margin-bottom: 8px;"></textarea>
+          <textarea id="medPrayerInput" placeholder="Oración breve al final (opcional)" style="min-height: 65px;"></textarea>
+
+          <button type="button" id="publishMeditationBtn" class="btn" onclick="publishMeditation()">
+            🚀 Publicar en Todos los Móviles
+          </button>
+          <div id="leaderPublishStatus" class="status-note" style="display: none;"></div>
+        </div>
+      </div>
+
       <div id="meditationsList"></div>
     </section>
   </main>
@@ -589,7 +769,6 @@
       <span>Meditaciones</span>
     </button>
   </nav>
-
   <script>
     let externalRVR = null;
     let currentBookName = '';
@@ -1071,50 +1250,354 @@
       `).join('');
     }
 
-    const meditationItems = [
+    const baseMeditationItems = [
       {
+        id: 'base-1',
         title: 'Ninguna Condenación en Cristo Jesús',
         verse: 'Romanos 8:1-2',
         body: 'El enemigo intenta acusar al creyente con el pasado, pero la Palabra declara que en Cristo Jesús la ley del Espíritu de vida nos ha librado de la ley del pecado y de la muerte. Caminar en el Espíritu es vivir cada día bajo esa libertad.',
-        prayer: 'Señor, gracias porque tu sangre me limpia y tu Espíritu me guía hoy lejos de toda culpa y temor.'
+        prayer: 'Señor, gracias porque tu sangre me limpia y tu Espíritu me guía hoy lejos de toda culpa y temor.',
+        author: 'Iglesia Shalom',
+        isRemote: false
       },
       {
+        id: 'base-2',
         title: 'Sobreabundancia de Gracia en Medio de la Prueba',
         verse: 'Romanos 5:20 • 2 Corintios 12:9',
         body: 'Cuando sentimos que nuestras fuerzas no alcanzan o que el peso del camino es grande, la gracia de Dios no solo perdona: sostiene, levanta y perfecciona su poder en nuestra debilidad. No caminamos por mérito propio, sino sostenidos por su favor.',
-        prayer: 'Padre, bástate en mí hoy; que tu gracia sostenga mi casa, mi servicio y mi corazón.'
+        prayer: 'Padre, bástate en mí hoy; que tu gracia sostenga mi casa, mi servicio y mi corazón.',
+        author: 'Iglesia Shalom',
+        isRemote: false
       },
       {
+        id: 'base-3',
         title: 'Más que Vencedores por Medio de Aquel que nos Amó',
         verse: 'Romanos 8:37-39',
         body: 'Ni tribulación, ni angustia, ni lo presente ni lo por venir podrá separarnos del amor de Dios. La victoria del cristiano no nace de la ausencia de batallas, sino de la certeza de quién pelea a nuestro lado.',
-        prayer: 'Espíritu Santo, afirma mi fe para recordar que nada me puede separar del amor de Cristo.'
+        prayer: 'Espíritu Santo, afirma mi fe para recordar que nada me puede separar del amor de Cristo.',
+        author: 'Iglesia Shalom',
+        isRemote: false
       },
       {
+        id: 'base-4',
         title: 'Un Corazón Atento a la Voz del Buen Pastor',
         verse: 'Salmos 23:1-3',
         body: 'En medio del ruido diario, el Buen Pastor nos conduce junto a aguas de reposo y conforta el alma para guiarnos por sendas de justicia por amor de su nombre.',
-        prayer: 'Señor, aquieta mi mente para escuchar tu dirección y seguir tus pasos con obediencia.'
+        prayer: 'Señor, aquieta mi mente para escuchar tu dirección y seguir tus pasos con obediencia.',
+        author: 'Iglesia Shalom',
+        isRemote: false
       }
     ];
 
-    function renderMeditations() {
-      const list = document.getElementById('meditationsList');
-      list.innerHTML = meditationItems.map(item => `
-        <div class="card">
-          <span class="badge">${item.verse}</span>
-          <h3 style="margin: 4px 0 8px;">${item.title}</h3>
-          <p style="margin: 0; line-height: 1.55;">${item.body}</p>
-          ${item.prayer ? `<div class="prayer-box"><strong>Oración:</strong> ${item.prayer}</div>` : ''}
-        </div>
-      `).join('');
+    let remoteMeditations = [];
+    let currentLeaderUser = null;
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-        renderBible();
+    function showMedFeedback(msg, type) {
+      const box = document.getElementById('medFeedback');
+      if (!box) return;
+      box.textContent = msg;
+      box.className = 'med-feedback show ' + (type === 'err' ? 'err' : 'ok');
+    }
+
+    function clearMedFeedback() {
+      const box = document.getElementById('medFeedback');
+      if (!box) return;
+      box.textContent = '';
+      box.className = 'med-feedback';
+    }
+
+    function toggleLeaderPanel() {
+      const panel = document.getElementById('leaderPanel');
+      if (!panel) return;
+      panel.classList.toggle('open');
+      clearMedFeedback();
+    }
+
+    function updateLeaderAuthUI(user) {
+      currentLeaderUser = user || null;
+      const loginBox = document.getElementById('leaderLoginBox');
+      const composerBox = document.getElementById('leaderComposerBox');
+      const emailLabel = document.getElementById('leaderCurrentEmail');
+      const toggleLabel = document.getElementById('leaderPanelToggleLabel');
+
+      if (user) {
+        if (loginBox) loginBox.style.display = 'none';
+        if (composerBox) composerBox.style.display = 'block';
+        if (emailLabel) emailLabel.textContent = user.email || 'Hermano autorizado';
+        if (toggleLabel) toggleLabel.textContent = 'Panel Líder';
+      } else {
+        if (loginBox) loginBox.style.display = 'block';
+        if (composerBox) composerBox.style.display = 'none';
+        if (emailLabel) emailLabel.textContent = '';
+        if (toggleLabel) toggleLabel.textContent = 'Acceso Líderes';
+      }
+
+      renderMeditations();
+    }
+
+    function getCachedRemoteMeditations() {
+      try {
+        return JSON.parse(localStorage.getItem('shalomRemoteMeditationsCache') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setCachedRemoteMeditations(items) {
+      try {
+        localStorage.setItem('shalomRemoteMeditationsCache', JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function renderMeditations() {
+      const list = document.getElementById('meditationsList');
+      if (!list) return;
+
+      const combined = [...remoteMeditations, ...baseMeditationItems];
+
+      list.innerHTML = combined.map(item => {
+        const canDelete = Boolean(currentLeaderUser && item.isRemote && item.id);
+        const dateText = item.createdAtLabel ? ` • ${escapeHtml(item.createdAtLabel)}` : '';
+        const authorText = item.author ? `Por ${escapeHtml(item.author)}` : 'Iglesia Shalom';
+
+        return `
+          <div class="card">
+            <div class="med-card-top">
+              <span class="badge">${escapeHtml(item.verse || 'Palabra de Dios')}</span>
+              ${canDelete ? `<button type="button" class="btn-delete-med" onclick="deleteRemoteMeditation('${escapeHtml(item.id)}')">🗑️ Borrar</button>` : ''}
+            </div>
+            <h3 style="margin: 4px 0 8px;">${escapeHtml(item.title)}</h3>
+            <p style="margin: 0; line-height: 1.55; white-space: pre-line;">${escapeHtml(item.body)}</p>
+            ${item.prayer ? `<div class="prayer-box"><strong>Oración:</strong> ${escapeHtml(item.prayer)}</div>` : ''}
+            <div class="med-meta">
+              <span>${authorText}${dateText}</span>
+              ${item.isRemote ? `<span style="color: var(--primary); font-weight: 700;">● En vivo</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Puentes conectados al módulo Firebase (se inicializan abajo)
+    window.loginLeader = async function() {
+      showMedFeedback('Conectando con Firebase Auth...', 'ok');
+    };
+
+    window.logoutLeader = async function() {};
+
+    window.publishMeditation = async function() {
+      showMedFeedback('Inicia sesión como hermano autorizado para publicar.', 'err');
+    };
+
+    window.deleteRemoteMeditation = async function() {
+      showMedFeedback('Inicia sesión como hermano autorizado para borrar.', 'err');
+    };
+
+    renderBible();
     renderOutlines();
     renderTheology();
+    remoteMeditations = getCachedRemoteMeditations();
     renderMeditations();
   </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCUgfqdt-QOqNlZIvl5JRUFK23R7-lwasM",
+      authDomain: "altar-y-palabra.firebaseapp.com",
+      projectId: "altar-y-palabra",
+      storageBucket: "altar-y-palabra.firebasestorage.app",
+      messagingSenderId: "507733323683",
+      appId: "1:507733323683:web:f3245ae05f9998efee3416",
+      measurementId: "G-BBJQ9YVN2S"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const medColRef = collection(db, "meditaciones");
+    const syncLabel = document.getElementById("medSyncStatus");
+
+    onAuthStateChanged(auth, (user) => {
+      updateLeaderAuthUI(user);
+    });
+
+    window.loginLeader = async function() {
+      const emailEl = document.getElementById("leaderEmail");
+      const passEl = document.getElementById("leaderPassword");
+      const email = emailEl ? emailEl.value.trim() : "";
+      const password = passEl ? passEl.value : "";
+
+      if (!email || !password) {
+        showMedFeedback("Escribe tu correo y contraseña de líder.", "err");
+        return;
+      }
+
+      try {
+        showMedFeedback("Verificando credenciales...", "ok");
+        await signInWithEmailAndPassword(auth, email, password);
+        if (passEl) passEl.value = "";
+        showMedFeedback("Sesión iniciada. Ya puedes publicar o borrar meditaciones.", "ok");
+      } catch (err) {
+        showMedFeedback("No se pudo iniciar sesión. Revisa el correo o la contraseña.", "err");
+      }
+    };
+
+    window.logoutLeader = async function() {
+      try {
+        await signOut(auth);
+        showMedFeedback("Sesión cerrada.", "ok");
+      } catch (err) {
+        showMedFeedback("Error al cerrar sesión.", "err");
+      }
+    };
+
+    window.publishMeditation = async function() {
+      if (!auth.currentUser) {
+        showMedFeedback("Debes iniciar sesión primero.", "err");
+        return;
+      }
+
+      const verseEl = document.getElementById("medVerseInput");
+      const titleEl = document.getElementById("medTitleInput");
+      const bodyEl = document.getElementById("medBodyInput");
+      const prayerEl = document.getElementById("medPrayerInput");
+      const authorEl = document.getElementById("medAuthorInput");
+      const btnEl = document.getElementById("publishMedBtn");
+
+      const verse = verseEl ? verseEl.value.trim() : "";
+      const title = titleEl ? titleEl.value.trim() : "";
+      const body = bodyEl ? bodyEl.value.trim() : "";
+      const prayer = prayerEl ? prayerEl.value.trim() : "";
+      const author = authorEl ? authorEl.value.trim() : "";
+
+      if (!title || !body) {
+        showMedFeedback("Completa al menos el Título y el Mensaje de la meditación.", "err");
+        return;
+      }
+
+      try {
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "Publicando...";
+        }
+
+        await addDoc(medColRef, {
+          verse: verse || "Palabra de Dios",
+          title,
+          body,
+          prayer,
+          author: author || auth.currentUser.email || "Líder Shalom",
+          createdByUid: auth.currentUser.uid,
+          createdAt: serverTimestamp(),
+          createdAtMs: Date.now()
+        });
+
+        if (verseEl) verseEl.value = "";
+        if (titleEl) titleEl.value = "";
+        if (bodyEl) bodyEl.value = "";
+        if (prayerEl) prayerEl.value = "";
+        if (authorEl) authorEl.value = "";
+
+        showMedFeedback("¡Meditación publicada! Ya se está viendo en los móviles.", "ok");
+      } catch (err) {
+        showMedFeedback("Error al publicar en Firestore: " + err.message, "err");
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "🚀 Publicar ahora en todos los móviles";
+        }
+      }
+    };
+
+    window.deleteRemoteMeditation = async function(docId) {
+      if (!auth.currentUser) {
+        showMedFeedback("Solo un líder conectado puede borrar meditaciones.", "err");
+        return;
+      }
+      if (!docId) return;
+
+      const confirmed = window.confirm("¿Seguro que deseas borrar esta meditación de todos los móviles?");
+      if (!confirmed) return;
+
+      try {
+        await deleteDoc(doc(db, "meditaciones", docId));
+        showMedFeedback("Meditación borrada correctamente.", "ok");
+      } catch (err) {
+        showMedFeedback("No se pudo borrar la meditación: " + err.message, "err");
+      }
+    };
+
+    onSnapshot(
+      medColRef,
+      (snapshot) => {
+        const items = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data() || {};
+          let dateLabel = "";
+          if (data.createdAt && typeof data.createdAt.toDate === "function") {
+            dateLabel = data.createdAt.toDate().toLocaleDateString("es-ES", {
+              day: "2-digit",
+              month: "short"
+            });
+          } else if (data.createdAtMs) {
+            dateLabel = new Date(data.createdAtMs).toLocaleDateString("es-ES", {
+              day: "2-digit",
+              month: "short"
+            });
+          }
+
+          items.push({
+            id: docSnap.id,
+            verse: data.verse || "Palabra de Dios",
+            title: data.title || "Meditación",
+            body: data.body || "",
+            prayer: data.prayer || "",
+            author: data.author || "Iglesia Shalom",
+            createdAtLabel: dateLabel,
+            createdAtMs: data.createdAtMs || (data.createdAt && data.createdAt.toMillis ? data.createdAt.toMillis() : 0),
+            isRemote: true
+          });
+        });
+
+        items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        remoteMeditations = items;
+        setCachedRemoteMeditations(items);
+        if (syncLabel) syncLabel.textContent = "En vivo • Firestore";
+        renderMeditations();
+      },
+      (err) => {
+        if (syncLabel) syncLabel.textContent = "Modo local / caché";
+        console.error("Error escuchando meditaciones:", err);
+      }
+    );
+  </script>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1126,4 +1609,3 @@
   </script>
 </body>
 </html>
-
