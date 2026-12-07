@@ -340,132 +340,6 @@
       box-shadow: var(--shadow);
     }
 
-    .futuristic-panel {
-      position: relative;
-      background: linear-gradient(155deg, rgba(153, 27, 27, 0.08), rgba(217, 119, 6, 0.12) 55%, rgba(15, 23, 42, 0.05));
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      overflow: hidden;
-    }
-
-    .futuristic-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, #ef4444, #f59e0b, #38bdf8, #f59e0b);
-      opacity: 0.9;
-    }
-
-    .leader-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .live-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #059669;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    body.dark .live-chip {
-      color: #34d399;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
-    }
-
-    .leader-trigger-btn {
-      background: linear-gradient(135deg, #111827, #7f1d1d);
-      color: #fef3c7;
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      letter-spacing: 0.3px;
-    }
-
-    body.dark .leader-trigger-btn {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(127, 29, 29, 0.45));
-      color: #fde68a;
-    }
-
-    .meditation-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .meditation-author {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .delete-btn {
-      background: rgba(220, 38, 38, 0.12);
-      color: #dc2626;
-      border: 1px solid rgba(220, 38, 38, 0.35);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    body.dark .delete-btn {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.16);
-    }
-
-    .status-note {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .status-note.error {
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #dc2626;
-    }
-
-    body.dark .status-note.error {
-      color: #fca5a5;
-    }
-
-    .status-note.ok {
-      border-color: rgba(16, 185, 129, 0.5);
-      color: #059669;
-    }
-
-    body.dark .status-note.ok {
-      color: #6ee7b7;
-    }
-
     .badge {
       display: inline-block;
       background: var(--primary-light);
@@ -515,14 +389,6 @@
 
     body.dark .btn { color: #111318; }
 
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    body.dark .btn-secondary { color: var(--text); }
-
     .outline-header {
       display: flex;
       justify-content: space-between;
@@ -559,6 +425,183 @@
       font-size: 0.88rem;
       color: var(--text-muted);
     }
+
+    .med-portal-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.04), rgba(217, 119, 6, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    body.dark .med-portal-card {
+      background: linear-gradient(145deg, rgba(24, 27, 33, 0.96), rgba(127, 29, 29, 0.22));
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .med-portal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    body.dark .live-pill { color: #34d399; }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .leader-trigger-btn {
+      background: linear-gradient(135deg, #111827, #991b1b);
+      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    body.dark .leader-trigger-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111318;
+      border-color: transparent;
+    }
+
+    .leader-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.4);
+    }
+
+    .leader-panel.open { display: block; }
+
+    .leader-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-cyber {
+      background: linear-gradient(135deg, #991b1b, #d97706);
+      color: #ffffff !important;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .med-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .med-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-delete-med {
+      background: rgba(220, 38, 38, 0.12);
+      color: #dc2626;
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    body.dark .btn-delete-med {
+      background: rgba(248, 113, 113, 0.16);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .med-feedback {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .med-feedback.show { display: block; }
+
+    .med-feedback.ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    body.dark .med-feedback.ok { color: #34d399; }
+
+    .med-feedback.err {
+      background: rgba(220, 38, 38, 0.14);
+      color: #dc2626;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    body.dark .med-feedback.err { color: #fca5a5; }
 
     .bottom-nav {
       position: fixed;
@@ -609,7 +652,6 @@
   </header>
 
   <main>
-    <!-- 1. SECCIÓN BIBLIA -->
     <section id="sec-biblia" class="section active">
       <div class="futuristic-bar">
         <div class="quick-jump-row">
@@ -646,7 +688,6 @@
       </div>
     </section>
 
-    <!-- MODAL SELECTOR DE PASAJE -->
     <div id="passageModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closePassageModal()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -667,7 +708,6 @@
       </div>
     </div>
 
-    <!-- 2. SECCIÓN BOSQUEJOS -->
     <section id="sec-bosquejos" class="section">
       <div class="card">
         <span class="badge">Homilética • Shalom</span>
@@ -681,24 +721,101 @@
       <div id="outlinesList"></div>
     </section>
 
-    <!-- 3. SECCIÓN TEOLOGÍA -->
     <section id="sec-teologia" class="section">
       <div id="theologyList"></div>
     </section>
 
-    <!-- 4. SECCIÓN MEDITACIONES -->
     <section id="sec-meditaciones" class="section">
-      <div class="card">
-        <div class="leader-topbar">
-          <span class="badge" style="margin-bottom: 0;">Liderazgo Pastoral • Iglesia Shalom</span>
-          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span class="live-chip"><span class="live-dot"></span>En vivo</span>
-            <button type="button" id="toggleLeaderPanelBtn" class="leader-trigger-btn" onclick="toggleLeaderPanel()">
-              ⚡ Portal Líderes
+      <div class="med-portal-card">
+        <div class="med-portal-top">
+          <span class="live-pill">
+            <span class="live-dot"></span>
+            <span id="medSyncStatus">Sincronización en vivo</span>
+          </span>
+          <button type="button" class="leader-trigger-btn" onclick="toggleLeaderPanel()">
+            ⚡ <span id="leaderPanelToggleLabel">Acceso Líderes</span>
+          </button>
+        </div>
+        <p style="margin: 10px 0 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.45;">
+          Palabra fresca y meditaciones compartidas al instante con los hermanos que tienen la aplicación.
+        </p>
+
+        <div id="leaderPanel" class="leader-panel">
+          <div id="leaderLoginBox">
+            <div style="font-weight: 800; font-size: 0.92rem; margin-bottom: 8px;">
+              🔐 Iniciar sesión de hermano autorizado
+            </div>
+            <input
+              id="leaderEmail"
+              type="email"
+              placeholder="Correo del líder autorizado"
+              autocomplete="username"
+              style="margin-bottom: 8px;"
+            />
+            <input
+              id="leaderPassword"
+              type="password"
+              placeholder="Contraseña"
+              autocomplete="current-password"
+              style="margin-bottom: 6px;"
+            />
+            <button type="button" class="btn-cyber" onclick="loginLeader()">
+              Entrar al Panel de Meditaciones
             </button>
           </div>
+
+          <div id="leaderComposerBox" style="display: none;">
+            <div class="leader-status-bar">
+              <div>
+                <div style="font-weight: 800; color: var(--primary);">Líder conectado</div>
+                <div id="leaderCurrentEmail" style="font-size: 0.78rem; color: var(--text-muted);"></div>
+              </div>
+              <button type="button" class="btn-ghost" onclick="logoutLeader()">Cerrar sesión</button>
+            </div>
+
+            <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 8px;">
+              ✍️ Publicar nueva meditación
+            </div>
+            <input
+              id="medVerseInput"
+              type="text"
+              placeholder="Cita bíblica (ej. Salmos 34:8 o Juan 14:27)"
+              style="margin-bottom: 8px;"
+            />
+            <input
+              id="medTitleInput"
+              type="text"
+              placeholder="Título de la meditación"
+              style="margin-bottom: 8px;"
+            />
+            <textarea
+              id="medBodyInput"
+              placeholder="Escribe aquí la palabra o meditación que el Señor dio..."
+              style="margin-bottom: 8px;"
+            ></textarea>
+            <textarea
+              id="medPrayerInput"
+              placeholder="Oración final (opcional)"
+              style="min-height: 68px; margin-bottom: 8px;"
+            ></textarea>
+            <input
+              id="medAuthorInput"
+              type="text"
+              placeholder="Publicado por / Hermano o Pastor (opcional)"
+              style="margin-bottom: 6px;"
+            />
+            <button type="button" id="publishMedBtn" class="btn-cyber" onclick="publishMeditation()">
+              🚀 Publicar ahora en todos los móviles
+            </button>
+          </div>
+
+          <div id="medFeedback" class="med-feedback"></div>
         </div>
-        <h3 style="margin: 8px 0 8px;">Nuestros Pastores</h3>
+      </div>
+
+      <div class="card">
+        <span class="badge">Liderazgo Pastoral • Iglesia Shalom</span>
+        <h3 style="margin: 4px 0 8px;">Nuestros Pastores</h3>
         <p style="margin: 0 0 6px; line-height: 1.5;">
           <strong>Pastor:</strong> Wilber Fernandez
         </p>
@@ -707,43 +824,6 @@
         </p>
         <div class="prayer-box">
           "Y os daré pastores según mi corazón, que os apacienten con ciencia y con inteligencia." — Jeremías 3:15
-        </div>
-      </div>
-
-      <!-- PANEL FUTURISTA DE LÍDERES (LOGIN + PUBLICAR) -->
-      <div id="leaderPortalCard" class="card futuristic-panel" style="display: none;">
-        <div id="leaderLoginBox">
-          <span class="badge">Acceso Autorizado • Hermanos</span>
-          <h3 style="margin: 4px 0 6px;">Iniciar Sesión de Líder</h3>
-          <p style="margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted);">
-            Ingresa con tu correo y contraseña habilitados para publicar o borrar meditaciones.
-          </p>
-          <input id="leaderEmailInput" type="email" placeholder="Correo del hermano autorizado" style="margin-bottom: 8px;" />
-          <input id="leaderPasswordInput" type="password" placeholder="Contraseña" style="margin-bottom: 8px;" />
-          <button type="button" id="leaderLoginBtn" class="btn" onclick="loginLeader()">Entrar al Altar de Publicación</button>
-          <div id="leaderAuthStatus" class="status-note" style="display: none;"></div>
-        </div>
-
-        <div id="leaderPublishBox" style="display: none;">
-          <div class="leader-topbar">
-            <div>
-              <span class="badge" style="margin-bottom: 4px;">Consola de Meditaciones • Tiempo Real</span>
-              <h3 style="margin: 0;">Publicar Nueva Meditación</h3>
-            </div>
-            <button type="button" class="delete-btn" onclick="logoutLeader()">Cerrar sesión</button>
-          </div>
-          <div id="leaderSessionInfo" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;"></div>
-
-          <input id="medVerseInput" type="text" placeholder="Cita bíblica (ej. Salmos 34:18 o Juan 14:27)" style="margin-bottom: 8px;" />
-          <input id="medTitleInput" type="text" placeholder="Título de la meditación" style="margin-bottom: 8px;" />
-          <input id="medAuthorInput" type="text" placeholder="Nombre del hermano o líder que comparte (opcional)" style="margin-bottom: 8px;" />
-          <textarea id="medBodyInput" placeholder="Escribe aquí la meditación o palabra que el Señor dio..." style="margin-bottom: 8px;"></textarea>
-          <textarea id="medPrayerInput" placeholder="Oración breve al final (opcional)" style="min-height: 65px;"></textarea>
-
-          <button type="button" id="publishMeditationBtn" class="btn" onclick="publishMeditation()">
-            🚀 Publicar en Todos los Móviles
-          </button>
-          <div id="leaderPublishStatus" class="status-note" style="display: none;"></div>
         </div>
       </div>
 
@@ -1387,7 +1467,6 @@
       }).join('');
     }
 
-    // Puentes conectados al módulo Firebase (se inicializan abajo)
     window.loginLeader = async function() {
       showMedFeedback('Conectando con Firebase Auth...', 'ok');
     };
@@ -1408,7 +1487,6 @@
     remoteMeditations = getCachedRemoteMeditations();
     renderMeditations();
   </script>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
