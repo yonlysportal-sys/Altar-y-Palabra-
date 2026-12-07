@@ -1110,11 +1110,20 @@
       `).join('');
     }
 
-    renderBible();
+        renderBible();
     renderOutlines();
     renderTheology();
     renderMeditations();
   </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.log('Error al registrar el Service Worker:', err);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
-!
+
