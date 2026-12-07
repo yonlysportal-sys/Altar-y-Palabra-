@@ -1,9 +1,13 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.yonlysportal_sys.twa",
-        "sha256_cert_fingerprints": ["54:D7:D6:B3:8A:4C:30:F0:53:9A:74:77:0A:E8:94:14:20:49:BC:1C:7E:B4:AE:57:C4:2A:59:FA:D1:5A:09:31"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.yonlysportal_sys.twa",
+      "sha256_cert_fingerprints": [
+        "54:D7:D6:B3:8A:4C:30:F0:53:9A:74:77:0A:E8:94:14:20:49:BC:1C:7E:B4:AE:57:C4:2A:59:FA:D1:5A:09:31"
+      ]
+    }
+  }
+]
 
