@@ -107,7 +107,6 @@
     .section { display: none; }
     .section.active { display: block; }
 
-    /* === BARRA FUTURISTA DE BÚSQUEDA BÍBLICA === */
     .futuristic-bar {
       position: relative;
       background: linear-gradient(145deg, rgba(127, 29, 29, 0.12), rgba(217, 119, 6, 0.16));
@@ -188,9 +187,9 @@
       color: var(--primary);
       font-weight: 800;
       letter-spacing: 0.3px;
+      white-space: nowrap;
     }
 
-    /* === MODAL / HOJA DESLIZANTE (LIBROS Y VERSÍCULOS) === */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -439,7 +438,7 @@
 
     body.dark .btn { color: #111318; }
 
-    /* === PLECA PRINCIPAL DE BOSQUEJOS (TIPO VERSÍCULO DIARIO) === */
+    /* === PLECA PRINCIPAL DE BOSQUEJOS === */
     .pleca-banner-card {
       position: relative;
       background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 52%, #b45309 100%);
@@ -482,6 +481,7 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .pleca-drawer {
@@ -490,6 +490,40 @@
 
     .pleca-drawer.open {
       display: block;
+    }
+
+    .daily-outline-card {
+      border-left: 4px solid var(--accent);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .daily-outline-card:active {
+      transform: scale(0.99);
+    }
+
+    .homiletic-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .homiletic-step-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .homiletic-step-box strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.82rem;
+      margin-bottom: 3px;
     }
 
     .outline-header {
@@ -755,7 +789,6 @@
   </header>
 
   <main>
-    <!-- ==================== SECCIÓN 1: BIBLIA ==================== -->
     <section id="sec-biblia" class="section active">
       <div class="futuristic-bar">
         <div class="quick-jump-row">
@@ -792,7 +825,6 @@
       </div>
     </section>
 
-    <!-- MODAL LIBROS Y CAPÍTULOS -->
     <div id="passageModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closePassageModal()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -813,7 +845,6 @@
       </div>
     </div>
 
-    <!-- MODAL FUTURISTA DE VERSÍCULOS -->
     <div id="verseModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeVerseModal()">
       <div class="modal-sheet compact-sheet">
         <div class="modal-head">
@@ -826,9 +857,7 @@
       </div>
     </div>
 
-    <!-- ==================== SECCIÓN 2: BOSQUEJOS ==================== -->
     <section id="sec-bosquejos" class="section">
-      <!-- PLECA PRINCIPAL DESPLEGABLE (TIPO VERSÍCULO DIARIO) -->
       <div class="pleca-banner-card" onclick="toggleOutlinesDrawer()">
         <div class="pleca-top-row">
           <span class="pleca-tag">🎙️ Homilética • Iglesia Shalom</span>
@@ -838,13 +867,48 @@
           Bosquejos Bíblicos
         </h2>
         <p style="margin: 0; font-size: 0.86rem; opacity: 0.94; line-height: 1.4;">
-          Toca esta pleca para desplegar <strong id="outlinesTotalBadge">100+ bosquejos</strong> listos para predicar y mensajes en vivo de los líderes.
+          Toca esta pleca para desplegar <strong id="outlinesTotalBadge">100 bosquejos</strong> listos para predicar y mensajes en vivo de los líderes.
         </p>
       </div>
 
-      <!-- CONTENIDO DESPLEGABLE DE BOSQUEJOS -->
+      <!-- IDEA 1 + IDEA 3: BOSQUEJO DEL DÍA + GUÍA HOMILÉTICA -->
+      <div id="bosquejosPreviewStack">
+        <div id="dailyOutlineCard" class="card daily-outline-card" onclick="openDailyOutlineInDrawer()">
+          <div class="med-card-top">
+            <span class="badge">✨ Bosquejo Sugerido del Día</span>
+            <span id="dailyOutlineScripture" style="font-size: 0.78rem; font-weight: 800; color: var(--primary);"></span>
+          </div>
+          <h3 id="dailyOutlineTitle" style="margin: 4px 0 6px; font-size: 1.05rem;">Cargando bosquejo...</h3>
+          <p id="dailyOutlineIntro" style="margin: 0 0 8px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.45;"></p>
+          <div style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">
+            Tocar para abrir y ver los puntos completos ▸
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">🧭 Guía Homilética Rápida</span>
+          <h3 style="margin: 4px 0 6px; font-size: 1rem;">Ritmo para compartir la Palabra</h3>
+          <div class="homiletic-steps">
+            <div class="homiletic-step-box">
+              <strong>1. Texto</strong>
+              Lee en contexto y señala el corazón del pasaje.
+            </div>
+            <div class="homiletic-step-box">
+              <strong>2. Verdad</strong>
+              Explica con claridad qué revela Dios hoy.
+            </div>
+            <div class="homiletic-step-box">
+              <strong>3. Altar</strong>
+              Guía a respuesta práctica y oración de fe.
+            </div>
+          </div>
+          <div class="prayer-box">
+            "Predica la palabra; que instes a tiempo y fuera de tiempo..." — 2 Timoteo 4:2
+          </div>
+        </div>
+      </div>
+
       <div id="outlinesDrawer" class="pleca-drawer">
-        <!-- PORTAL LÍDERES EN VIVO PARA BOSQUEJOS -->
         <div class="med-portal-card">
           <div class="med-portal-top">
             <span class="live-pill">
@@ -861,7 +925,7 @@
 
           <div id="outlineLeaderPanel" class="leader-panel">
             <div id="outlineLeaderLoginHint" class="info-box" style="margin-top: 0;">
-              🔐 Para publicar bosquejos en la nube, inicia sesión en <strong>Acceso Líderes</strong> (o usa el formulario aquí mismo abajo).
+              🔐 Inicia sesión como líder autorizado para publicar bosquejos en la nube.
               <div style="margin-top: 10px;">
                 <input id="outlineLeaderEmail" type="email" placeholder="Correo del líder autorizado" style="margin-bottom: 8px;" />
                 <input id="outlineLeaderPassword" type="password" placeholder="Contraseña" style="margin-bottom: 6px;" />
@@ -892,7 +956,6 @@
           </div>
         </div>
 
-        <!-- BUSCADOR RÁPIDO EN LOS 100+ BOSQUEJOS -->
         <div class="card" style="padding: 12px;">
           <input
             id="outlineSearchInput"
@@ -906,12 +969,10 @@
       </div>
     </section>
 
-    <!-- ==================== SECCIÓN 3: TEOLOGÍA ==================== -->
     <section id="sec-teologia" class="section">
       <div id="theologyList"></div>
     </section>
 
-    <!-- ==================== SECCIÓN 4: MEDITACIONES ==================== -->
     <section id="sec-meditaciones" class="section">
       <div class="med-portal-card">
         <div class="med-portal-top">
@@ -1211,7 +1272,6 @@
       document.getElementById('passageModalBackdrop').classList.remove('open');
     }
 
-    /* === MODAL FUTURISTA DE VERSÍCULOS === */
     function openVerseModal() {
       if (!currentChapterVerses || !currentChapterVerses.length) return;
       const titleEl = document.getElementById('verseModalTitle');
@@ -1415,7 +1475,6 @@
       }
     }
 
-    /* === CATÁLOGO DE 100 BOSQUEJOS BASE + SINCRONIZACIÓN EN VIVO === */
     const coreOutlines = [
       { title: 'El Fuego en el Altar Nunca Debe Apagarse', scripture: 'Levítico 6:12-13', intro: 'El fuego de Dios requiere consagración diaria y atención constante en el altar.', points: ['1. El origen del fuego es celestial.', '2. La constancia es responsabilidad del sacerdote.', '3. Un altar encendido ilumina y purifica.'] },
       { title: 'La Gracia que Reina por la Justicia', scripture: 'Romanos 5:17-21', intro: 'Donde abundó el pecado, sobreabundó la gracia de Dios mediante Jesucristo.', points: ['1. El alcance del pecado frente al don gratuito de Dios.', '2. La gracia da poder para reinar en vida.', '3. La paz con Dios como fruto de la justificación por la fe.'] },
@@ -1478,6 +1537,49 @@
     const base100Outlines = build100BaseOutlines();
     let remoteOutlines = [];
 
+    function getDailyOutline() {
+      if (remoteOutlines.length > 0) {
+        return { item: remoteOutlines[0], isDailyRemote: true };
+      }
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / 86400000);
+      const index = dayOfYear % base100Outlines.length;
+      return { item: base100Outlines[index], isDailyRemote: false };
+    }
+
+    function renderDailyOutlineCard() {
+      const titleEl = document.getElementById('dailyOutlineTitle');
+      const scriptEl = document.getElementById('dailyOutlineScripture');
+      const introEl = document.getElementById('dailyOutlineIntro');
+      const badgeEl = document.querySelector('#dailyOutlineCard .badge');
+      if (!titleEl || !scriptEl || !introEl) return;
+
+      const { item, isDailyRemote } = getDailyOutline();
+      if (badgeEl) {
+        badgeEl.textContent = isDailyRemote ? '⚡ Reciente de Líderes' : '✨ Bosquejo Sugerido del Día';
+      }
+      titleEl.textContent = item.title;
+      scriptEl.textContent = item.scripture || 'Palabra de Dios';
+      introEl.textContent = item.intro || 'Bosquejo listo para estudiar y compartir.';
+    }
+
+    function openDailyOutlineInDrawer() {
+      const drawer = document.getElementById('outlinesDrawer');
+      const preview = document.getElementById('bosquejosPreviewStack');
+      const arrow = document.getElementById('outlinesDrawerArrow');
+      if (!drawer || !drawer.classList.contains('open')) {
+        drawer.classList.add('open');
+        if (preview) preview.style.display = 'none';
+        if (arrow) arrow.textContent = 'Cerrar ▴';
+      }
+      renderOutlines();
+      const firstBody = document.getElementById('outline-body-0');
+      if (firstBody && !firstBody.classList.contains('open')) {
+        firstBody.classList.add('open');
+      }
+    }
+
     function getCachedRemoteOutlines() {
       try {
         return JSON.parse(localStorage.getItem('shalomRemoteOutlinesCache') || '[]');
@@ -1494,9 +1596,11 @@
 
     function toggleOutlinesDrawer() {
       const drawer = document.getElementById('outlinesDrawer');
+      const preview = document.getElementById('bosquejosPreviewStack');
       const arrow = document.getElementById('outlinesDrawerArrow');
       if (!drawer) return;
       const isOpen = drawer.classList.toggle('open');
+      if (preview) preview.style.display = isOpen ? 'none' : 'block';
       if (arrow) arrow.textContent = isOpen ? 'Cerrar ▴' : 'Abrir ▾';
     }
 
@@ -1522,6 +1626,7 @@
       const list = document.getElementById('outlinesList');
       const totalBadge = document.getElementById('outlinesTotalBadge');
       const searchEl = document.getElementById('outlineSearchInput');
+      renderDailyOutlineCard();
       if (!list) return;
 
       const combined = [...remoteOutlines, ...base100Outlines];
