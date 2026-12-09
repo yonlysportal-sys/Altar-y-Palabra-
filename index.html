@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -20,6 +20,7 @@
       --border: #e5e7eb;
       --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
       --radius: 16px;
+      --bible-font-size: 1rem;
     }
 
     body.dark {
@@ -111,7 +112,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .subtab-btn {
@@ -129,6 +130,55 @@
       background: var(--primary-light);
       color: var(--primary);
       border-color: rgba(217, 119, 6, 0.45);
+    }
+
+    .font-size-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .font-size-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .font-size-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-step-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .font-step-btn:active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .font-pct-badge {
+      min-width: 48px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
     }
 
     .futuristic-bar {
@@ -422,10 +472,14 @@
       margin-bottom: 8px;
     }
 
+    #bibleContent {
+      font-size: var(--bible-font-size);
+    }
+
     .verse-item {
       padding: 8px 6px;
       border-bottom: 1px dashed var(--border);
-      line-height: 1.55;
+      line-height: 1.6;
       cursor: pointer;
       border-radius: 8px;
       transition: background 0.25s ease;
@@ -437,7 +491,7 @@
       font-weight: 800;
       color: var(--primary);
       margin-right: 6px;
-      font-size: 0.85rem;
+      font-size: 0.85em;
     }
 
     .verse-underlined {
@@ -845,6 +899,15 @@
         </button>
       </div>
 
+      <div class="font-size-bar">
+        <span class="font-size-label">Tamaño de letra:</span>
+        <div class="font-size-controls">
+          <button type="button" class="font-step-btn" onclick="changeBibleFontSize(-2)" aria-label="Reducir letra">A-</button>
+          <span id="fontSizePercent" class="font-pct-badge">100%</span>
+          <button type="button" class="font-step-btn" onclick="changeBibleFontSize(2)" aria-label="Aumentar letra">A+</button>
+        </div>
+      </div>
+
       <div id="bibleReadingView">
         <div class="futuristic-bar">
           <div class="quick-jump-row">
@@ -1195,6 +1258,39 @@
     let selectedVerseNum = null;
     let activeVerseForAction = null;
     let openOutlineId = '';
+
+    const DEFAULT_BIBLE_FONT_PX = 16;
+    const MIN_BIBLE_FONT_PX = 14;
+    const MAX_BIBLE_FONT_PX = 28;
+    let currentBibleFontPx = DEFAULT_BIBLE_FONT_PX;
+
+    function applyBibleFontSize(px) {
+      const clamped = Math.max(MIN_BIBLE_FONT_PX, Math.min(MAX_BIBLE_FONT_PX, Number(px) || DEFAULT_BIBLE_FONT_PX));
+      currentBibleFontPx = clamped;
+      document.documentElement.style.setProperty('--bible-font-size', clamped + 'px');
+      const pctBadge = document.getElementById('fontSizePercent');
+      if (pctBadge) {
+        pctBadge.textContent = Math.round((clamped / DEFAULT_BIBLE_FONT_PX) * 100) + '%';
+      }
+      try {
+        localStorage.setItem('shalomBibleFontPx', String(clamped));
+      } catch (e) {}
+    }
+
+    function changeBibleFontSize(deltaPx) {
+      applyBibleFontSize(currentBibleFontPx + deltaPx);
+    }
+
+    function initSavedBibleFontSize() {
+      try {
+        const saved = localStorage.getItem('shalomBibleFontPx');
+        if (saved) {
+          applyBibleFontSize(Number(saved));
+          return;
+        }
+      } catch (e) {}
+      applyBibleFontSize(DEFAULT_BIBLE_FONT_PX);
+    }
 
     const CANON_ORDER = [
       'genesis', 'exodo', 'levitico', 'numeros', 'deuteronomio',
@@ -2290,6 +2386,7 @@
       showOutlineFeedback('Inicia sesión como hermano autorizado para borrar.', 'err');
     };
 
+    initSavedBibleFontSize();
     updateNotesBadgeCount();
     renderBible();
     remoteOutlines = getCachedRemoteOutlines();
