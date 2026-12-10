@@ -1,3 +1,4 @@
+
 {
   "appId": "com.iglesiashalom.altarypalabra",
   "appName": "Altar & Palabra",
@@ -5,7 +6,7 @@
   "bundledWebRuntime": false,
   "plugins": {
     "LocalNotifications": {
-      "smallIcon": "ic_stat_icon_config_sample",
+      "smallIcon": "ic_stat_altar",
       "iconColor": "#2E7D32"
     }
   }
