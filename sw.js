@@ -1,12 +1,11 @@
-const CACHE_NAME = 'altar-y-palabra-v2';
+const CACHE_NAME = 'altar-y-palabra-v3';
 const FILES_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './icon.png',
+  './assets/icon-only.png',
   './RVR1960.json'
 ];
-
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
