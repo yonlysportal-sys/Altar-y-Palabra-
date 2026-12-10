@@ -1,3 +1,4 @@
+
 name: Construir APK Android
 
 on:
@@ -34,16 +35,19 @@ jobs:
       - name: Instalar dependencias
         run: npm install
 
-      
       - name: Preparar archivos de la aplicación
         run: |
           mkdir -p www/assets
           cp index.html manifest.json sw.js RVR1960.json www/
           cp assets/icon-only.png www/assets/
 
-        
       - name: Crear proyecto Android
         run: npx cap add android
+
+      - name: Instalar icono de notificaciones
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp res/drawable/ic_stat_altar.xml android/app/src/main/res/drawable/
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
