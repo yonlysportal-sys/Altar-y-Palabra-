@@ -34,11 +34,14 @@ jobs:
       - name: Instalar dependencias
         run: npm install
 
+      
       - name: Preparar archivos de la aplicación
         run: |
-          mkdir -p www
-          cp index.html manifest.json sw.js RVR1960.json icon.png www/
+          mkdir -p www/assets
+          cp index.html manifest.json sw.js RVR1960.json www/
+          cp assets/icon-only.png www/assets/
 
+        
       - name: Crear proyecto Android
         run: npx cap add android
 
