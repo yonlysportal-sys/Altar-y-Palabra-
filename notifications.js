@@ -1,18 +1,22 @@
 
-
 import { LocalNotifications } from '@capacitor/local-notifications';
 
 const isNative = () =>
   typeof window !== 'undefined' &&
-  window.Capacitor &&
-  window.Capacitor.isNativePlatform &&
+  !!window.Capacitor &&
+  typeof window.Capacitor.isNativePlatform === 'function' &&
   window.Capacitor.isNativePlatform();
+
+function updateStatus(message, isError = false) {
+  const status = document.getElementById('notificationTestStatus');
+  if (!status) return;
+  status.textContent = message;
+  status.style.color = isError ? '#dc2626' : '#059669';
+}
 
 async function ensurePermission() {
   if (!isNative()) {
-    throw new Error(
-      'Las notificaciones locales solo están disponibles dentro de la APK instalada.'
-    );
+    throw new Error('Esta función está disponible dentro de la APK instalada, no desde el navegador.');
   }
 
   let permission = await LocalNotifications.checkPermissions();
@@ -22,9 +26,7 @@ async function ensurePermission() {
   }
 
   if (permission.display !== 'granted') {
-    throw new Error(
-      'No se concedió permiso para mostrar notificaciones. Actívalo en los ajustes de Android.'
-    );
+    throw new Error('No se concedió permiso. Activa las notificaciones de Altar & Palabra en los ajustes de Android.');
   }
 }
 
@@ -32,21 +34,19 @@ async function testNotification() {
   await ensurePermission();
 
   await LocalNotifications.schedule({
-    notifications: [
-      {
-        id: 71001,
-        title: 'Altar & Palabra',
-        body: '¡Las notificaciones están activadas! Que Dios bendiga tu tiempo con Él.',
-        schedule: {
-          at: new Date(Date.now() + 10000)
-        },
-        smallIcon: 'ic_stat_altar',
-        iconColor: '#2E7D32'
-      }
-    ]
+    notifications: [{
+      id: 71001,
+      title: 'Altar & Palabra',
+      body: '¡Las notificaciones están activadas! Que Dios bendiga tu tiempo con Él.',
+      schedule: {
+        at: new Date(Date.now() + 10000)
+      },
+      smallIcon: 'ic_stat_altar',
+      iconColor: '#2E7D32'
+    }]
   });
 
-  return 'Se programó una notificación de prueba para dentro de 10 segundos.';
+  return '¡Listo! En unos 10 segundos recibirás una notificación de prueba.';
 }
 
 async function scheduleDailyReminder({ id, title, body, hour, minute }) {
@@ -65,19 +65,17 @@ async function scheduleDailyReminder({ id, title, body, hour, minute }) {
   }
 
   await LocalNotifications.schedule({
-    notifications: [
-      {
-        id,
-        title,
-        body,
-        schedule: {
-          on: { hour, minute },
-          repeats: true
-        },
-        smallIcon: 'ic_stat_altar',
-        iconColor: '#2E7D32'
-      }
-    ]
+    notifications: [{
+      id,
+      title,
+      body,
+      schedule: {
+        on: { hour, minute },
+        repeats: true
+      },
+      smallIcon: 'ic_stat_altar',
+      iconColor: '#2E7D32'
+    }]
   });
 }
 
@@ -94,3 +92,29 @@ window.AltarNotifications = {
   scheduleDailyReminder,
   cancel: cancelNotification
 };
+
+const testButton = document.getElementById('enableNotificationTestBtn');
+
+if (testButton) {
+  testButton.addEventListener('click', async () => {
+    testButton.disabled = true;
+    const originalText = testButton.textContent;
+    testButton.textContent = 'Solicitando permiso…';
+
+    updateStatus('Comprobando permisos de notificación…');
+
+    try {
+      const message = await testNotification();
+      updateStatus(message);
+    } catch (error) {
+      console.error('Error al probar notificaciones:', error);
+      updateStatus(
+        error?.message || 'No se pudo programar la notificación.',
+        true
+      );
+    } finally {
+      testButton.disabled = false;
+      testButton.textContent = originalText;
+    }
+  });
+}
