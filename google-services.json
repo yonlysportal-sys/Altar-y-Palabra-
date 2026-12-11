@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "507733323683",
+    "project_id": "altar-y-palabra",
+    "storage_bucket": "altar-y-palabra.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:507733323683:android:c8c28b2e42cfba31ee3416",
+        "android_client_info": {
+          "package_name": "com.iglesiashalom.altarypalabra"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLEZOSJvIpFwOqP0uX8_agFVfQ7JbZt2U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
