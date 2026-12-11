@@ -33,16 +33,24 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Instalar dependencias
-        run: npm install
+        run: |
+          npm install
+          npm install --save-dev @capacitor/assets
 
       - name: Preparar archivos de la aplicación
         run: |
           mkdir -p www/assets
           cp index.html manifest.json sw.js RVR1960.json www/
           cp assets/icon-only.png www/assets/
+          cp assets/icon-only.png assets/icon.png
+          rm assets/icon-only.png
 
       - name: Crear proyecto Android
         run: npx cap add android
+
+      - name: Generar iconos nativos Android
+        run: |
+          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#ffffff'
 
       - name: Instalar icono de notificaciones
         run: |
