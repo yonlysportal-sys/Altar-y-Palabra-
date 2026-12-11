@@ -1,1 +1,97 @@
 
+name: Construir APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Configurar Android
+        uses: android-actions/setup-android@v4
+
+      - name: Instalar dependencias
+        run: |
+          npm install
+          npm install --save-dev @capacitor/assets
+
+      - name: Preparar archivos de la aplicación
+        run: |
+          mkdir -p www/assets
+          cp index.html manifest.json sw.js RVR1960.json www/
+          cp assets/icon-only.png www/assets/
+          cp assets/icon-only.png assets/icon.png
+          rm assets/icon-only.png
+          npm run build
+
+      - name: Crear proyecto Android
+        run: npx cap add android
+
+      - name: Configurar Firebase Android
+        run: |
+          if [ ! -f google-services.json ]; then
+            echo "ERROR: Falta google-services.json"
+            exit 1
+          fi
+
+          node -e "
+          const c = require('./google-services.json');
+          const ok = (c.client || []).some(
+            x => x.client_info?.android_client_info?.package_name === 'com.iglesiashalom.altarypalabra'
+          );
+          if (!ok) {
+            console.error('ERROR: El paquete Android no coincide');
+            process.exit(1);
+          }
+          console.log('Firebase Android verificado correctamente');
+          "
+
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
+
+      - name: Generar iconos nativos Android
+        run: |
+          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#ffffff'
+
+      - name: Instalar icono de notificaciones
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp res/drawable/ic_stat_altar.xml android/app/src/main/res/drawable/
+
+      - name: Sincronizar Capacitor
+        run: npx cap sync android
+
+      - name: Construir APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Altar-y-Palabra-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
