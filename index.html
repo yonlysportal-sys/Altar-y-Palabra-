@@ -1125,6 +1125,28 @@
         </button>
       </div>
 
+    <section id="notificationTestCard" class="notification-accordion">
+      <button
+        type="button"
+        id="notificationAccordionToggle"
+        class="notification-accordion-toggle"
+        aria-expanded="false"
+        aria-controls="notificationAccordionBody"
+        onclick="toggleNotificationAccordion()">
+        <span class="notification-accordion-icon" aria-hidden="true">🔔</span>
+        <span class="notification-accordion-heading">
+          <strong>Notificaciones</strong>
+          <small>Configura los avisos de Altar &amp; Palabra</small>
+        </span>
+        <span id="notificationAccordionArrow" class="notification-accordion-arrow" aria-hidden="true">⌄</span>
+      </button>
+      <div id="notificationAccordionBody" class="notification-accordion-body" aria-hidden="true" inert>
+        <p>Activa los avisos y comprueba que tu teléfono puede recibirlos.</p>
+        <button type="button" class="btn-cyber" id="enableNotificationTestBtn">Activar y probar notificación</button>
+        <div id="notificationTestStatus" role="status" aria-live="polite">Todavía no se ha realizado la prueba.</div>
+      </div>
+    </section>
+
       <div class="font-size-bar">
         <span class="font-size-label">Tamaño de letra:</span>
         <div class="font-size-controls">
@@ -1192,27 +1214,7 @@
           <div id="bibleStatus" hidden aria-hidden="true"></div>
         </div>
 
-    <section id="notificationTestCard" class="notification-accordion">
-      <button
-        type="button"
-        id="notificationAccordionToggle"
-        class="notification-accordion-toggle"
-        aria-expanded="false"
-        aria-controls="notificationAccordionBody"
-        onclick="toggleNotificationAccordion()">
-        <span class="notification-accordion-icon" aria-hidden="true">🔔</span>
-        <span class="notification-accordion-heading">
-          <strong>Notificaciones</strong>
-          <small>Configura los avisos de Altar &amp; Palabra</small>
-        </span>
-        <span id="notificationAccordionArrow" class="notification-accordion-arrow" aria-hidden="true">⌄</span>
-      </button>
-      <div id="notificationAccordionBody" class="notification-accordion-body" aria-hidden="true" inert>
-        <p>Activa los avisos y comprueba que tu teléfono puede recibirlos.</p>
-        <button type="button" class="btn-cyber" id="enableNotificationTestBtn">Activar y probar notificación</button>
-        <div id="notificationTestStatus" role="status" aria-live="polite">Todavía no se ha realizado la prueba.</div>
-      </div>
-    </section>
+
 
         <div id="chapterNavBar" aria-label="Navegación entre capítulos">
           <button type="button" id="prevChapterBtn" onclick="navigateChapter(-1)">← Anterior</button>
