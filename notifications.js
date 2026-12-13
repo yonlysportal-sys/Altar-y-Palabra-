@@ -8,8 +8,8 @@ const isNative = () =>
   window.Capacitor.isNativePlatform();
 
 const TEST_ID = 71001;
-
 const DAILY_IDS = [71002, 71003, 71004];
+const STORAGE_KEY = 'altarNotificationsActivatedV1';
 
 function updateStatus(message, isError = false) {
   const status = document.getElementById('notificationTestStatus');
@@ -17,6 +17,69 @@ function updateStatus(message, isError = false) {
 
   status.textContent = message;
   status.style.color = isError ? '#dc2626' : '#059669';
+}
+
+function saveActivationState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      activated: true,
+      date: new Date().toISOString()
+    }));
+    return true;
+  } catch (error) {
+    console.error('No se pudo guardar el estado:', error);
+    return false;
+  }
+}
+
+function getActivationState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Recuperar el estado cuando se abre nuevamente la APK.
+async function restoreActivationState() {
+  const saved = getActivationState();
+
+  if (!saved || saved.activated !== true) return;
+
+  try {
+    if (!isNative()) {
+      updateStatus(
+        'La prueba ya fue registrada anteriormente.'
+      );
+      return;
+    }
+
+    const permission = await LocalNotifications.checkPermissions();
+
+    if (permission.display === 'granted') {
+      updateStatus(
+        '¡Avisos diarios activados! ' +
+        'Bosquejo: 7:00 a. m. | ' +
+        'Píldora: 8:00 a. m. | ' +
+        'Lectura: 8:00 p. m. ' +
+        'Prueba registrada correctamente.'
+      );
+    } else {
+      updateStatus(
+        'La prueba se realizó anteriormente, pero el permiso ' +
+        'de notificaciones ya no está concedido. Pulsa para activarlo.',
+        true
+      );
+    }
+  } catch (error) {
+    console.error('Error recuperando estado:', error);
+
+    updateStatus(
+      'La prueba ya fue registrada anteriormente. ' +
+      'Puedes volver a comprobar los avisos.'
+    );
+  }
 }
 
 async function ensurePermission() {
@@ -61,7 +124,7 @@ async function testNotification() {
 async function scheduleDailyReminders() {
   await ensurePermission();
 
-  // Cancelar recordatorios anteriores para evitar duplicados.
+  // Evitar recordatorios duplicados.
   await LocalNotifications.cancel({
     notifications: DAILY_IDS.map(id => ({ id }))
   });
@@ -121,7 +184,7 @@ window.AltarNotifications = {
   cancel: cancelNotification
 };
 
-// Botón de activación de notificaciones.
+// Botón de activación.
 const testButton = document.getElementById(
   'enableNotificationTestBtn'
 );
@@ -142,12 +205,21 @@ if (testButton) {
 
       const testMessage = await testNotification();
 
+      // Guardar solamente después de programar correctamente.
+      const saved = saveActivationState();
+
+      testButton.textContent = 'Volver a probar notificación';
+
       updateStatus(
         '¡Avisos diarios activados! ' +
         'Bosquejo: 7:00 a. m. | ' +
         'Píldora: 8:00 a. m. | ' +
         'Lectura: 8:00 p. m. ' +
-        testMessage
+        testMessage +
+        (saved
+          ? ' Estado guardado correctamente.'
+          : ' Avisos programados, pero no se pudo guardar el estado.'),
+        !saved
       );
 
     } catch (error) {
@@ -164,7 +236,17 @@ if (testButton) {
 
     } finally {
       testButton.disabled = false;
-      testButton.textContent = originalText;
+
+      if (!getActivationState()?.activated) {
+        testButton.textContent = originalText;
+      }
     }
   });
 }
+
+// Restaurar el mensaje al entrar nuevamente en la APK.
+restoreActivationState().then(() => {
+  if (getActivationState()?.activated && testButton) {
+    testButton.textContent = 'Volver a probar notificación';
+  }
+});
